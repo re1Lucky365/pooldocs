@@ -1,0 +1,46 @@
+{
+  "name": "pooldocs-format",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A portable model for describing how software behaves in plain language, with evidence from code.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "bin": {
+    "pooldocs": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schema": "./pooldocs.schema.json"
+  },
+  "files": [
+    "dist",
+    "pooldocs.schema.json",
+    "FORMAT.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "example": "npm run build && node dist/cli.js build examples/library.json --out build/library",
+    "schema": "npm run build && node dist/cli.js schema > pooldocs.schema.json"
+  },
+  "dependencies": {
+    "@lezer/common": "^1.5.7",
+    "@lezer/rust": "^1.0.3",
+    "typescript": "5.9",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "prettier": "^3.10.3"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shinyobjectz/pooldocs.git"
+  }
+}

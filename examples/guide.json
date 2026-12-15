@@ -1,0 +1,97 @@
+{
+  "format": "pooldocs/1",
+  "title": "Library loans",
+  "intro": "How borrowing works at the neighborhood library.",
+  "sections": [
+    {
+      "id": "lending",
+      "title": "Borrowing a book",
+      "terms": [
+        {
+          "id": "Book",
+          "label": "Book",
+          "primitive": "Noun",
+          "kind": "common",
+          "statement": "A book is a title in the library collection.",
+          "aliases": ["Library book"],
+          "basis": "interpreted",
+          "evidence": [
+            {
+              "file": "loans.ts",
+              "symbol": "Book",
+              "digest": "64887c4284dbe30546a7d5ba96971902e5b1023bde806b8a87fe7292541ae389"
+            }
+          ]
+        },
+        {
+          "id": "Title",
+          "label": "Title",
+          "primitive": "Adjective",
+          "kind": "manual",
+          "statement": "A librarian gives the book a title.",
+          "owner": "Book",
+          "basis": "declared"
+        },
+        {
+          "id": "Copies",
+          "label": "Copies available",
+          "primitive": "Adjective",
+          "kind": "automatic",
+          "statement": "The library tracks how many copies of each book are available.",
+          "owner": "Book",
+          "basis": "interpreted",
+          "evidence": [
+            {
+              "file": "loans.ts",
+              "symbol": "Book.copies",
+              "digest": "fee5ca2fe1b7bbcebf20a6ddedf7900ca909449250649b974158b4adc50a3d73"
+            }
+          ]
+        },
+        {
+          "id": "Borrow",
+          "label": "Borrow a book",
+          "primitive": "Verb",
+          "kind": "do",
+          "statement": "Borrowing a book reduces the available count by one.",
+          "object": "Book",
+          "basis": "interpreted",
+          "evidence": [
+            {
+              "file": "loans.ts",
+              "symbol": "borrow",
+              "digest": "969d59bf8528916ea01d041d573c985f4d25a7735a571c5bd7fcbee0ca9c57fa"
+            }
+          ]
+        },
+        {
+          "id": "InStock",
+          "label": "Availability",
+          "primitive": "Condition",
+          "kind": "must",
+          "statement": "A book with zero or fewer available copies cannot be borrowed.",
+          "verb": "Borrow",
+          "basis": "interpreted",
+          "evidence": [
+            {
+              "file": "loans.ts",
+              "symbol": "borrow.guard-02683f59e022",
+              "digest": "0125d3497bcb89c23ad33aa06626ec05b69e88b6db6f32d2eabdebfb6ed11816"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "id": "lastCopy",
+          "name": "The last copy is on loan",
+          "steps": [
+            "Given a book with no available copies",
+            "When a reader tries to borrow it",
+            "Then the library refuses the loan"
+          ]
+        }
+      ]
+    }
+  ]
+}

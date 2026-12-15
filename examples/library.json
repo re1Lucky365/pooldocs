@@ -1,0 +1,49 @@
+{
+  "format": "pooldocs/1",
+  "title": "Library membership",
+  "sections": [
+    {
+      "id": "membership",
+      "title": "Joining the library",
+      "terms": [
+        {
+          "id": "Reader",
+          "label": "Reader",
+          "aliases": ["Member"],
+          "primitive": "Noun",
+          "kind": "common",
+          "statement": "A reader is a member of the library.",
+          "basis": "declared"
+        },
+        {
+          "id": "CardNumber",
+          "label": "Card number",
+          "primitive": "Adjective",
+          "kind": "secret",
+          "owner": "Reader",
+          "statement": "Protected value.",
+          "basis": "declared"
+        },
+        {
+          "id": "Renew",
+          "label": "Renew membership",
+          "primitive": "Verb",
+          "kind": "do",
+          "actor": "Reader",
+          "object": "Reader",
+          "statement": "A reader can renew their membership.",
+          "basis": "declared"
+        },
+        {
+          "id": "RenewalLimit",
+          "label": "Renewal window",
+          "primitive": "Condition",
+          "kind": "must",
+          "verb": "Renew",
+          "statement": "Readers can renew during the last month of their membership.",
+          "basis": "declared"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "string",
+      "const": "pooldocs/1"
+    },
+    "title": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "intro": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "sections": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema1"
+      }
+    }
+  },
+  "required": [
+    "format",
+    "title",
+    "sections"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema1": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "title": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "summary": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "terms": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema3"
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "name": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "steps": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema0"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "steps"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "terms"
+      ],
+      "additionalProperties": false
+    },
+    "__schema2": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,159}$"
+    },
+    "__schema3": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "label": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "aliases": {
+              "$ref": "#/$defs/__schema4"
+            },
+            "basis": {
+              "$ref": "#/$defs/__schema5"
+            },
+            "statement": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "evidence": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "primitive": {
+              "type": "string",
+              "const": "Noun"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "common",
+                "proper"
+              ]
+            },
+            "parent": {
+              "$ref": "#/$defs/__schema2"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "basis",
+            "statement",
+            "primitive"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "label": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "aliases": {
+              "$ref": "#/$defs/__schema4"
+            },
+            "basis": {
+              "$ref": "#/$defs/__schema5"
+            },
+            "statement": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "evidence": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "primitive": {
+              "type": "string",
+              "const": "Adjective"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "manual",
+                "automatic",
+                "secret"
+              ]
+            },
+            "owner": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "target": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "optional": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "basis",
+            "statement",
+            "primitive",
+            "owner"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "label": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "aliases": {
+              "$ref": "#/$defs/__schema4"
+            },
+            "basis": {
+              "$ref": "#/$defs/__schema5"
+            },
+            "statement": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "evidence": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "primitive": {
+              "type": "string",
+              "const": "Verb"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "do",
+                "done"
+              ]
+            },
+            "actor": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "object": {
+              "$ref": "#/$defs/__schema2"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "basis",
+            "statement",
+            "primitive"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "label": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "aliases": {
+              "$ref": "#/$defs/__schema4"
+            },
+            "basis": {
+              "$ref": "#/$defs/__schema5"
+            },
+            "statement": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "evidence": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "primitive": {
+              "type": "string",
+              "const": "Condition"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "must",
+                "then"
+              ]
+            },
+            "verb": {
+              "$ref": "#/$defs/__schema2"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "basis",
+            "statement",
+            "primitive",
+            "verb"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema4": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema0"
+      }
+    },
+    "__schema5": {
+      "type": "string",
+      "enum": [
+        "declared",
+        "observed",
+        "interpreted"
+      ]
+    },
+    "__schema6": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "pattern": "^(?!\\/)(?!.*(?:^|\\/)\\.\\.?(?:\\/|$))(?!.*[\\\\:\\u0000-\\u001f])[^/]+(?:\\/[^/]+)*$",
+            "$ref": "#/$defs/__schema0"
+          },
+          "symbol": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "line": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "end": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "file",
+          "symbol",
+          "line",
+          "end",
+          "digest"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}
